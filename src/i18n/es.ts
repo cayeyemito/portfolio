@@ -512,12 +512,6 @@ export const es = {
     workNote: 'Cifras enlazadas al repo',
     stats: [
       {
-        value: '126',
-        label: 'pull requests fusionadas a main',
-        note: 'github · pulls',
-        href: 'https://github.com/FrimeeApp/Frimee/pulls?q=is%3Apr+is%3Amerged',
-      },
-      {
         value: '49',
         label: 'pruebas automatizadas de la lógica pura',
         note: 'fremee/tests',
