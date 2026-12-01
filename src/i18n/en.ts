@@ -504,6 +504,12 @@ export const en: Messages = {
     workNote: 'Figures linked to the repo',
     stats: [
       {
+        value: '126',
+        label: 'pull requests merged into main',
+        note: 'main history',
+        href: 'https://github.com/FrimeeApp/Frimee/commits/main',
+      },
+      {
         value: '49',
         label: 'automated tests of the pure logic',
         note: 'fremee/tests',

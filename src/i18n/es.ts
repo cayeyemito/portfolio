@@ -512,6 +512,12 @@ export const es = {
     workNote: 'Cifras enlazadas al repo',
     stats: [
       {
+        value: '126',
+        label: 'pull requests fusionadas a main',
+        note: 'historial de main',
+        href: 'https://github.com/FrimeeApp/Frimee/commits/main',
+      },
+      {
         value: '49',
         label: 'pruebas automatizadas de la lógica pura',
         note: 'fremee/tests',
