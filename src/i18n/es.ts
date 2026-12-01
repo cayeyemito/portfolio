@@ -22,7 +22,7 @@ export const es = {
     focus: 'Backend y DevOps',
     // The *starred* parts are highlighted.
     intro:
-      'Soy desarrollador full stack junior y vivo en Barcelona. He estado a los dos lados del despliegue: primero cuidando *las máquinas que compilan y publican el código*, y después escribiendo *el código que llega a producción*.',
+      'Soy desarrollador full stack junior y vivo en Barcelona. Empecé cuidando *las máquinas que compilan y publican el código*, y con el tiempo pasé a escribir *el código que llega a producción*, así que conozco el despliegue por los dos lados.',
     tags: ['Java', 'Spring Boot', 'TypeScript', 'Next.js', 'Azure', 'Terraform', 'Docker'],
     available: 'Abierto a ofertas',
     languages: [
@@ -207,7 +207,7 @@ export const es = {
     landing: 'landing.frimee.es',
     lead: 'Un viaje en grupo acaba repartido entre un chat, una hoja de gastos, un mapa, una carpeta de fotos y capturas de billetes. Frimee lo junta todo en un solo plan.',
     guest:
-      'Sin registro ni correo. Entras con un viaje a Lisboa en marcha, un cumpleaños a la vista y un viaje a Roma ya terminado con su álbum, todos con amigos ficticios, chats, gastos, encuestas y billetes de ejemplo. La cuenta de invitado se borra a los siete días y se puede convertir en una de verdad sin perder nada.',
+      'Puedes entrar sin registrarte ni dar tu correo. Te encontrarás un viaje a Lisboa en marcha, un cumpleaños que se acerca y un viaje a Roma ya terminado con su álbum, todos con amigos ficticios y con chats, gastos, encuestas y billetes de ejemplo. La cuenta de invitado se borra a los siete días y se puede convertir en una de verdad sin perder nada.',
     facts: [
       { label: 'Web', value: 'En producción' },
       { label: 'Android', value: 'APK de prueba' },
@@ -271,7 +271,7 @@ export const es = {
         name: 'Gastos y pagos',
         gate: 'Lectura de tickets',
         see: [
-          'Quién pagó y cómo se reparte: a partes iguales, por porcentajes, por cantidades o por las líneas del ticket. Las deudas se simplifican para que haya el mínimo de pagos, los pagos pueden ser parciales y los confirma quien cobra.',
+          'En cada gasto se apunta quién pagó y cómo se reparte, que puede ser a partes iguales, por porcentajes, por cantidades o según las líneas del ticket. Las deudas se simplifican para que haya el mínimo de pagos, los pagos pueden ser parciales y los confirma quien cobra.',
           'Cada plan admite un presupuesto y cada persona un tope propio. «Mis gastos» reúne lo que debes y te deben en todos tus viajes, con recordatorios para no reclamar a mano.',
         ],
         hood: [
@@ -326,8 +326,8 @@ export const es = {
         name: 'Chat de viaje',
         gate: 'Realtime',
         see: [
-          'Más cuaderno de viaje que lista de burbujas: los días aparecen como capítulos del viaje y las decisiones importantes quedan como hitos que se recorren con una regla lateral.',
-          'Se puede mandar de todo: texto, fotos, vídeo, documentos, notas de voz y ubicaciones. Las encuestas tienen desempate: se reabren para quien no votó o se sortea. Cada chat guarda en un panel las fotos, los enlaces, los sitios y las decisiones.',
+          'El chat se parece más a un cuaderno de viaje que a una lista de burbujas, porque los días aparecen como capítulos y las decisiones importantes quedan marcadas como hitos, que se recorren con una regla lateral.',
+          'Se pueden mandar fotos, vídeos, documentos, notas de voz y ubicaciones además de texto. Cuando una encuesta acaba en empate, se vuelve a abrir para quien no había votado o se decide por sorteo. Y cada chat guarda en un panel las fotos, los enlaces, los sitios y las decisiones.',
         ],
         hood: [
           'Los mensajes llegan en tiempo real con Supabase Realtime',
@@ -355,7 +355,7 @@ export const es = {
         gate: 'Claude Haiku',
         see: [
           'Un asistente al que se menciona en cualquier chat de plan. Responde preguntas sobre el viaje, recomienda sitios y propone cambios, como añadir una actividad, registrar un gasto o abrir una encuesta.',
-          'Nada se aplica solo: el grupo acepta o descarta cada propuesta.',
+          'El asistente nunca cambia nada por su cuenta, es el grupo quien acepta o descarta cada propuesta.',
         ],
         hood: [
           'Funciona con Claude Haiku, llamado desde una función de Supabase',
@@ -382,11 +382,11 @@ export const es = {
         gate: 'LiveKit',
         see: [
           'Llamadas y videollamadas de pareja y de grupo, con pantalla compartida en escritorio.',
-          'En Android suenan como una llamada de verdad: aviso a pantalla completa aunque la app esté cerrada, tono propio y una notificación mientras dura.',
+          'En Android suenan como una llamada de verdad, con un aviso a pantalla completa aunque la app esté cerrada, un tono propio y una notificación mientras dura.',
         ],
         hood: [
-          'LiveKit, con el token emitido por `/api/livekit/token` solo si estás en el chat',
-          'Plugins de Capacitor escritos a medida para lo nativo',
+          'Funcionan con LiveKit, y `/api/livekit/token` solo da el token a quien está en el chat',
+          'Para la parte nativa escribí mis propios plugins de Capacitor',
         ],
         shots: {
           web: null,
@@ -453,7 +453,7 @@ export const es = {
     ],
     extraLabel: 'Y además',
     extra:
-      'Invitaciones con código corto y QR, con límite de intentos por hora; bloqueo de personas; borrar la cuenta anonimiza los datos en vez de dejar huecos en los planes de los demás.',
+      'También hay invitaciones con un código corto o un QR, con un límite de intentos por hora, y se puede bloquear a otras personas. Si alguien borra su cuenta, sus datos se anonimizan para no dejar huecos en los planes de los demás.',
     howTitle: 'Cómo funciona',
     howNote: 'Next.js 16 · Supabase · Capacitor 8',
     architecture: {
@@ -465,11 +465,11 @@ export const es = {
       appNote: 'Capacitor · mismo código',
       onDevice: 'En el dispositivo: lectura de códigos de billete con zxing-wasm',
       direct: 'A · Directo',
-      directNote: 'claves públicas; la seguridad está en la base de datos',
+      directNote: 'con claves públicas, porque la seguridad está en la base de datos',
       server: 'B · Vía /api',
       serverNote: 'solo lo que necesita un secreto',
       background: 'C · En segundo plano',
-      backgroundNote: 'funciones de Supabase y tareas programadas: no dependen de nadie mirando',
+      backgroundNote: 'funciones de Supabase y tareas programadas que funcionan solas',
       directBoxes: [
         { name: 'Supabase', note: 'datos · auth · realtime', strong: true },
         { name: 'Firebase', note: 'archivos · push', strong: false },
@@ -492,7 +492,7 @@ export const es = {
         { name: 'Billetes', note: 'pasan a usados', strong: false },
       ],
       sentry: 'errores en el cliente, el servidor y el edge',
-      hosting: 'despliega con cada merge a main; dominio frimee.es en IONOS',
+      hosting: 'despliega con cada merge a main, con el dominio frimee.es en IONOS',
     },
     principles: [
       {
@@ -532,7 +532,7 @@ export const es = {
     ],
     work: [
       'Trabajo con cambios pequeños, uno por rama, y no doy nada por bueno hasta verlo con datos reales, en el móvil y con varias cuentas. Las pantallas se diseñan antes de programarlas, y cada cambio deja sus pruebas.',
-      'Lo que toca la base de datos pasa primero por el proyecto de pruebas y después por producción, con una consulta que confirma cada paso. Le doy la misma importancia a la seguridad que al coste: seguridad por filas, billetes cifrados y un cupo diario en todo lo que se paga por uso. Y prefiero cerrar un bloque entero antes de abrir otro.',
+      'Lo que toca la base de datos pasa primero por el proyecto de pruebas y después por producción, con una consulta que confirma cada paso. Le doy la misma importancia a la seguridad que al coste, y por eso hay seguridad por filas, los billetes van cifrados y todo lo que se paga por uso tiene un cupo diario. Y prefiero cerrar un bloque entero antes de abrir otro.',
       'Uso la IA para escribir y revisar código y para acelerar el diseño, pero las decisiones técnicas y de diseño son mías, y soy yo quien prueba, revisa y despliega.',
     ],
     flowTitle: 'El orden de cada cambio',
@@ -553,7 +553,7 @@ export const es = {
         title: 'Revisar la base de datos tabla por tabla',
         text: [
           'En noviembre revisé todas las políticas y funciones. Encontré funciones que cualquiera podía lanzar sin sesión y reglas de Firebase que dejaban listar y descargar archivos. Las cerré, y desde entonces Firebase solo acepta tokens que firma el servidor a partir de la sesión de Supabase.',
-          'Por eso el esquema, las políticas y las funciones viven en un repositorio privado: describen con detalle qué hay y cómo se protege.',
+          'Por eso el esquema, las políticas y las funciones viven en un repositorio privado, ya que describen con detalle qué hay y cómo se protege.',
         ],
         code: false,
       },
@@ -581,11 +581,11 @@ export const es = {
     statusNote: 'Proyecto en marcha, no terminado',
     todayTitle: 'Límites de hoy',
     today: [
-      'No está en ninguna tienda: Android se instala como APK de prueba y iOS está preparado pero sin publicar.',
+      'Todavía no está en ninguna tienda. En Android se instala con un APK de prueba, y la versión de iOS está preparada pero sin publicar.',
       'Los vuelos de amistades todavía no avisan de retrasos, cancelaciones, despegues ni aterrizajes.',
       'Las actividades dan por hecho que va todo el grupo; aún no tienen participantes propios.',
-      'La capa social (feed, likes, comentarios, seguidores) está escrita pero cerrada de forma temporal: al ser una red social hay que adaptarla a las condiciones de seguridad necesarias, y está aparcada mientras se pule lo más importante de la app.',
-      'La sincronización con Google Calendar está desactivada: Google exige verificar la app para usar el permiso de calendario, y hasta que lo haga no se puede abrir a cualquier persona.',
+      'La parte social, con el feed, los likes, los comentarios y los seguidores, está escrita pero cerrada por ahora. Una red social necesita cumplir ciertas condiciones de seguridad, así que la he dejado aparcada mientras pulo lo más importante de la app.',
+      'La sincronización con Google Calendar está desactivada, porque Google exige verificar la app para usar el permiso de calendario, y hasta que lo haga no se puede abrir a cualquier persona.',
     ],
     nextTitle: 'Lo que viene',
     next: [
@@ -594,7 +594,7 @@ export const es = {
       'Buscar sitios con Google Places desde el propio chat.',
       'Participantes por actividad.',
       'Publicar la app de Android de forma estable.',
-      'Un tablero de tareas opcional para cada plan: los grupos que quieran organizarse activan una lista de tarjetas que se arrastran entre columnas, con todo lo que hay que resolver antes del viaje y cada tarea asignada a uno o varios miembros. Al activarlo, la propia app podría proponer las tareas de partida, como reservar el alojamiento o cerrar el transporte.',
+      'Un tablero de tareas opcional para cada plan. Los grupos que quieran organizarse podrán activar unas tarjetas que se arrastran entre columnas, con todo lo que hay que resolver antes del viaje y cada tarea asignada a uno o varios miembros. Al activarlo, la propia app podría proponer las tareas de partida, como reservar el alojamiento o cerrar el transporte.',
     ],
     other: 'Siguiente',
   },
