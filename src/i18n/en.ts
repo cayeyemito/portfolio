@@ -488,16 +488,16 @@ export const en: Messages = {
     },
     principles: [
       {
-        name: 'One codebase, three outputs',
-        text: 'Depending on `BUILD_TARGET`, the same project produces the web with its API, the static export Capacitor packages for Android and iOS, or a Docker image.',
+        name: 'The web and the app come from the same project',
+        text: 'I only maintain one project, and the `BUILD_TARGET` variable decides what gets built. It can be the web with its API, the static export that Capacitor puts inside the Android or iOS app, or a Docker image.',
       },
       {
-        name: 'Security lives in the database',
-        text: 'No route is hidden: row-level policies protect the data, and the functions that bypass them check who is calling first.',
+        name: 'How the data is protected',
+        text: 'Knowing a route should not give anyone access to anything, so the protection sits in the database itself, with policies that decide row by row what each person can see. Some functions need to bypass those policies, which is why they check who is calling before doing anything else.',
       },
       {
-        name: 'What needs nobody watching runs on the server',
-        text: 'The assistant, alerts, stamps and cleanups live in Supabase functions and database jobs, not in the client.',
+        name: 'What happens on the server',
+        text: 'The assistant, the alerts, the passport stamps and the cleanups run in Supabase functions and in jobs inside the database, so they do not depend on anyone having the app open at that moment.',
       },
     ],
     workTitle: 'How it was built',

@@ -496,16 +496,16 @@ export const es = {
     },
     principles: [
       {
-        name: 'Un código, tres salidas',
-        text: 'Según `BUILD_TARGET`, el mismo proyecto da la web con su API, la exportación estática que Capacitor empaqueta para Android e iOS, o una imagen Docker.',
+        name: 'La web y la app salen del mismo proyecto',
+        text: 'Solo mantengo un proyecto, y con la variable `BUILD_TARGET` elijo qué quiero compilar. De ahí sale la web con su API, la versión estática que Capacitor mete dentro de la app de Android o de iOS, o una imagen de Docker.',
       },
       {
-        name: 'La seguridad, en la base de datos',
-        text: 'No se esconde ninguna ruta: lo que protege los datos son las políticas por filas, y las funciones que se las saltan comprueban antes quién llama.',
+        name: 'Cómo se protegen los datos',
+        text: 'Que alguien conozca una ruta no debería darle acceso a nada, así que la protección está en la propia base de datos, con políticas que deciden fila por fila qué puede ver cada persona. Hay funciones que necesitan saltarse esas políticas, y por eso antes de hacer nada comprueban quién las está llamando.',
       },
       {
-        name: 'Lo que no necesita a nadie delante, en el servidor',
-        text: 'El asistente, los avisos, los sellos y las limpiezas viven en funciones de Supabase y tareas de la base de datos, no en el cliente.',
+        name: 'Lo que se hace en el servidor',
+        text: 'El asistente, los avisos, los sellos del pasaporte y las limpiezas se ejecutan en funciones de Supabase y en tareas de la propia base de datos, de modo que no dependen de que alguien tenga la app abierta en ese momento.',
       },
     ],
     workTitle: 'Cómo se ha trabajado',
