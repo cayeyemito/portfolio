@@ -217,7 +217,7 @@ export const es = {
     ],
     code: 'Código',
     video: {
-      caption: 'Vídeo provisional: el explicativo está en desarrollo.',
+      soon: 'El vídeo explicativo está en desarrollo.',
       pause: 'Pausar el vídeo',
       play: 'Reproducir el vídeo',
     },

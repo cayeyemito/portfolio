@@ -209,7 +209,7 @@ export const en: Messages = {
     ],
     code: 'Code',
     video: {
-      caption: 'Provisional video: the explainer is in development.',
+      soon: 'The explainer video is in development.',
       pause: 'Pause the video',
       play: 'Play the video',
     },

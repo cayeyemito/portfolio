@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import '@/styles/case.css'
-import DemoVideo from '@/components/DemoVideo.vue'
 import RichText from '@/components/RichText.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import SiteHeader from '@/components/SiteHeader.vue'
@@ -119,18 +118,9 @@ const highlighted = 8
       </div>
     </section>
 
-    <figure class="wrap shot">
-      <DemoVideo
-        :src="m.projects.frimeeVideo.src"
-        :poster="m.projects.frimeeVideo.poster"
-        :width="1280"
-        :height="800"
-        :label="m.projects.frimeeVideo.label"
-        :play-label="f.video.play"
-        :pause-label="f.video.pause"
-      />
-      <figcaption class="case-note">{{ f.video.caption }}</figcaption>
-    </figure>
+    <div class="wrap shot">
+      <p class="m muted video-soon">{{ f.video.soon }}</p>
+    </div>
 
     <!-- 2 · What you find -->
     <section class="wrap block" aria-labelledby="pieces-title">
@@ -466,8 +456,15 @@ p {
   margin-block: 48px 0;
 }
 
-.shot figcaption {
-  margin-top: 12px;
+/* Empty frame with the video's proportions until the explainer exists */
+.video-soon {
+  display: grid;
+  place-content: center;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--rule);
+  text-align: center;
 }
 
 /* Block headers, the same in the four blocks */
