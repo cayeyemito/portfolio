@@ -597,7 +597,7 @@ export const es = {
     ],
     costTitle: 'Cuánto costaría abrirla a cualquiera',
     cost: [
-      'Hoy Frimee no cobra nada. Lo que cuesta dinero cada vez que se usa, como el asistente, la lectura de billetes, las rutas o las llamadas, tiene un cupo diario pequeño para que no llegue una factura por sorpresa. Los vuelos con estado real tendrán el mismo problema.',
+      'A día de hoy usar Frimee es gratis. El problema es que algunas cosas me cuestan dinero cada vez que alguien las usa, como preguntarle algo al asistente, leer un billete, calcular una ruta o hacer una llamada, así que les he puesto un límite al día para no llevarme un susto con la factura. Con el estado de los vuelos pasará lo mismo.',
       'Si la abriera al público, harían falta suscripciones. Organizar el viaje, chatear, llevar los gastos y guardar los billetes a mano seguiría siendo gratis, y se pagaría por usar más lo que a mí me cuesta dinero. Habría un plan para una persona, que le sirve en cualquier sitio, y otro para un viaje, que paga uno y aprovecha todo el grupo.',
     ],
     plans: [
@@ -624,7 +624,7 @@ export const es = {
       { name: 'Grupo grande', price: '≈ 20 € al mes', text: 'Un viaje de hasta unas 20 personas.' },
     ],
     costNote:
-      'Son cifras aproximadas para hacerse una idea, no una oferta. Salen de estimar entre 100 y 150 € de gastos fijos al mes, lo que cobran por uso los servicios externos, el 21 % de IVA, alrededor de un 15 % de comisión de las tiendas de aplicaciones y suponer que pagaría una de cada 25 personas. No he medido consumos reales, así que podrían cambiar bastante.',
+      'Tómate estos precios como una orientación, porque no estoy vendiendo nada. Para llegar a ellos he calculado que mantener la app abierta me costaría entre 100 y 150 € fijos al mes, le he sumado lo que cobra cada servicio externo por usarlo y he contado con el 21 % de IVA y con el 15 %, más o menos, que se quedan las tiendas de aplicaciones. También he supuesto que pagaría una de cada 25 personas. Como todavía no he medido cuánto se gasta de verdad, las cifras pueden cambiar bastante.',
     other: 'Siguiente',
   },
   build: {

@@ -589,7 +589,7 @@ export const en: Messages = {
     ],
     costTitle: 'What opening it to anyone would cost',
     cost: [
-      'Today Frimee charges nothing. Whatever costs money on every use, such as the assistant, ticket reading, routes or calls, has a small daily quota so that no surprise bill arrives. Live flight status will have the same problem.',
+      'Right now Frimee is free to use. The catch is that some things cost me money every time someone uses them, like asking the assistant something, reading a ticket, working out a route or making a call, so I have put a daily limit on them to avoid a nasty surprise on the bill. Flight status will be the same.',
       'If I opened it to the public it would need subscriptions. Planning the trip, chatting, tracking expenses and saving tickets by hand would stay free, and the payment would be for using more of what costs me money. There would be a plan for one person, which works everywhere, and one for a trip, paid by one member and used by the whole group.',
     ],
     plans: [
@@ -616,7 +616,7 @@ export const en: Messages = {
       { name: 'Large group', price: '≈ €20 a month', text: 'One trip of up to about 20 people.' },
     ],
     costNote:
-      'These are rough figures to give an idea, not an offer. They come from estimating €100 to €150 of fixed costs a month, what the external services charge per use, 21% VAT, about 15% in app store fees and assuming that one person in 25 would pay. I have not measured real usage, so they could change quite a lot.',
+      'Take these prices as a rough guide, because I am not selling anything. To get to them I worked out that keeping the app open would cost me a fixed €100 to €150 a month, added what each external service charges for its use, and allowed for 21% VAT and the 15% or so that the app stores keep. I also assumed that one person in 25 would pay. I have not measured real usage yet, so the figures could change quite a lot.',
     other: 'Next',
   },
   build: {
