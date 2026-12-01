@@ -169,7 +169,6 @@ export const en: Messages = {
     checks: 'checks',
     check: 'Check',
     result: 'Result',
-    pass: 'OK',
     fail: 'Failed',
     fullReport: 'See the full report →',
   },
@@ -625,6 +624,7 @@ export const en: Messages = {
         file: 'deploy.yml',
         trigger: 'on every push to main',
         steps: [
+          { name: 'tests', detail: 'Vitest' },
           { name: 'build' },
           { name: 'azure/login', detail: 'OIDC with Entra ID, no secrets' },
           { name: 'azcopy copy · sync', detail: 'long cache for assets, short for HTML' },
@@ -634,7 +634,7 @@ export const en: Messages = {
       },
       {
         file: 'health.yml',
-        trigger: 'every day at 06:00 UTC',
+        trigger: 'once a day',
         steps: [
           { name: 'site_health.py', detail: 'HTTP, TLS, files and logs with KQL' },
           { name: 'publish /status', detail: 'report.html and report.json' },
@@ -649,11 +649,33 @@ export const en: Messages = {
       'Two Entra ID identities with *federated credentials* for GitHub. The deploy one can only write to that account, and the one used by the pull request plan can only read.',
       'Access logs, kept in Log Analytics for 30 days with a daily cap so the cost cannot run away.',
       'A budget that warns at 50 % and 100 %, and also when the forecast for the month goes over the limit.',
-      'Cloudflare sits in front, on the free plan, with the DNS of `cayeyeste.com` and the certificate. Azure Storage does accept a custom domain, but it gives it no HTTPS unless you pay for Front Door, so Cloudflare terminates TLS and a Worker (`infra/cloudflare/worker.js`) fetches each page from Azure under its own name, because the free plan cannot change the Host header. While it is at it, the Worker adds the security headers and drops the ones that give Azure away.',
+    ],
+    domainTitle: 'Domain and security',
+    domainText:
+      'Cloudflare sits in front of Azure, on the free plan, and handles the DNS of `cayeyeste.com` and the certificate. Between the two there is a Worker (`infra/cloudflare/worker.js`) that receives every visit and asks Azure for the page.',
+    domainItems: [
+      'It adds the security headers, including HSTS and the ones that stop the site being framed inside another page, and drops the ones that give Azure away.',
+      'It only accepts read requests, and sends `www` and any other alias to the main domain.',
+      'It has its own tests, which run on every pull request, and the pipeline publishes it with every change to main.',
+    ],
+    problemsTitle: 'Problems I ran into',
+    problems: [
+      {
+        title: 'HTTPS on my own domain',
+        text: 'Azure Storage accepts a custom domain, but it gives it no HTTPS unless you pay for Front Door. I solved it by letting Cloudflare handle the certificate and writing the Worker, which asks Azure for the pages under their original name because the free Cloudflare plan cannot change the Host header.',
+      },
+      {
+        title: 'File caching',
+        text: 'I wanted hashed files to be cached for a year and the HTML to be checked every time, but `azcopy sync` has no way to set the cache. The deployment now copies first with `azcopy copy`, which does, and then uses `sync` only to delete what no longer exists.',
+      },
+      {
+        title: 'The repository name was not enough',
+        text: 'For Entra ID to accept the GitHub token, the credential has to match exactly the identifier GitHub sends, and that includes more than the repository name, since it also carries a fixed number for the user and another for the repository. The upside is that nobody can impersonate it by creating another one with the same name.',
+      },
     ],
     opsTitle: 'Operations',
     opsText:
-      'Once a day, a scheduled workflow runs `ops/site_health.py`. It checks that the pages and the project links respond, how many days the certificate has left, that the account holds the files it should and which 4xx and 5xx errors have shown up in the logs, the last part with a KQL query to Log Analytics. The report is published at [/status](/status/), and if anything fails the job turns red and GitHub sends me an email.',
+      'Once a day, a scheduled workflow runs `ops/site_health.py`. It checks that the pages and the project links respond, how many days the certificate has left, that the account holds the files it should and which 4xx and 5xx errors have shown up in the logs, the last part with a KQL query to Log Analytics. The report is published at [/status](/status/), and if anything fails the job turns red and GitHub sends me an email. Almost all the 4xx errors in it come from bots trying WordPress paths and PHP files that do not exist here, so the check only fails on 5xx.',
     fromAwsTitle: 'From AWS to Azure',
     fromAwsText:
       'I first designed it for AWS. That version is in `infra/aws/` and passes `terraform validate`, but it was never deployed, because the AWS account verification dragged on and I ended up building it on Azure. The architecture is the same and only the pieces change:',
@@ -670,7 +692,7 @@ export const en: Messages = {
     notHave: [
       'Kubernetes, which would make no sense for a static site.',
       'Real high availability, since everything is in a single subscription and a single region.',
-      'A staging environment; each pull request is reviewed with the build and the Terraform plan.',
+      'A staging environment, so each pull request is reviewed with the build and the Terraform plan.',
     ],
     wouldDoTitle: 'What I would do in production',
     wouldDo: [

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useLocale, useMessages } from '@/i18n'
 import { fetchReport, formatDate, summarize, type Report } from '@/lib/status'
 
@@ -8,6 +8,8 @@ const m = useMessages()
 
 const report = ref<Report | null>(null)
 const state = ref<'loading' | 'ready' | 'missing' | 'error'>('loading')
+
+const failed = computed(() => report.value?.checks.filter((c) => !c.ok) ?? [])
 
 onMounted(async () => {
   try {
@@ -33,7 +35,7 @@ onMounted(async () => {
           {{ formatDate(report.generated_at, locale) }}
         </span>
       </p>
-      <table>
+      <table v-if="failed.length">
         <thead>
           <tr>
             <th scope="col">{{ m.status.check }}</th>
@@ -41,13 +43,11 @@ onMounted(async () => {
           </tr>
         </thead>
         <tbody>
-          <tr v-for="c in report.checks" :key="c.group + c.name">
+          <tr v-for="c in failed" :key="c.group + c.name">
             <td>
               <span class="group">{{ c.group }}</span> {{ c.name }}
             </td>
-            <td :class="c.ok ? 'ok' : 'fail'">
-              {{ c.ok ? m.status.pass : m.status.fail }} · {{ c.detail }}
-            </td>
+            <td class="fail">{{ m.status.fail }} · {{ c.detail }}</td>
           </tr>
         </tbody>
       </table>
@@ -100,10 +100,6 @@ onMounted(async () => {
 
 .dot.fail {
   background: var(--fail);
-}
-
-td.ok {
-  color: var(--ok);
 }
 
 td.fail {

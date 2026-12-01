@@ -175,7 +175,6 @@ export const es = {
     checks: 'comprobaciones',
     check: 'Comprobación',
     result: 'Resultado',
-    pass: 'OK',
     fail: 'Fallo',
     fullReport: 'Ver el informe completo →',
   },
@@ -634,6 +633,7 @@ export const es = {
         file: 'deploy.yml',
         trigger: 'en cada push a main',
         steps: [
+          { name: 'tests', detail: 'Vitest' },
           { name: 'build' },
           { name: 'azure/login', detail: 'OIDC con Entra ID, sin secretos' },
           { name: 'azcopy copy · sync', detail: 'caché larga para assets, corta para HTML' },
@@ -643,7 +643,7 @@ export const es = {
       },
       {
         file: 'health.yml',
-        trigger: 'cada día a las 06:00 UTC',
+        trigger: 'una vez al día',
         steps: [
           { name: 'site_health.py', detail: 'HTTP, TLS, ficheros y logs con KQL' },
           { name: 'publish /status', detail: 'report.html y report.json' },
@@ -658,11 +658,33 @@ export const es = {
       'Dos identidades de Entra ID con *federated credentials* para GitHub. La de despliegue solo puede escribir en esa cuenta, y la que usa el plan de las pull requests solo puede leer.',
       'Los logs de acceso, que se guardan en Log Analytics durante 30 días con una cuota diaria para que el coste no se dispare.',
       'Un presupuesto que avisa al 50 % y al 100 %, y también cuando la previsión del mes pasa del límite.',
-      'Delante está Cloudflare, en el plan gratuito, con el DNS de `cayeyeste.com` y el certificado. Azure Storage admite un dominio propio, pero no le pone HTTPS si no pagas Front Door, así que Cloudflare termina el TLS y un Worker (`infra/cloudflare/worker.js`) pide cada página a Azure con su propio nombre, porque el plan gratuito no deja cambiar la cabecera Host. De paso, el Worker añade las cabeceras de seguridad y quita las que delatan que detrás hay Azure.',
+    ],
+    domainTitle: 'Dominio y seguridad',
+    domainText:
+      'Delante de Azure está Cloudflare, en el plan gratuito, que lleva el DNS de `cayeyeste.com` y el certificado. Entre los dos hay un Worker (`infra/cloudflare/worker.js`) que recibe cada visita y pide la página a Azure.',
+    domainItems: [
+      'Añade las cabeceras de seguridad, entre ellas HSTS y las que impiden meter la web dentro de otra página, y quita las que delatan que detrás hay Azure.',
+      'Solo admite peticiones de lectura, y manda `www` y cualquier otro alias al dominio principal.',
+      'Tiene sus propios tests, que se pasan en cada pull request, y se publica desde el pipeline con cada cambio en main.',
+    ],
+    problemsTitle: 'Problemas que me encontré',
+    problems: [
+      {
+        title: 'HTTPS en mi dominio',
+        text: 'Azure Storage acepta un dominio propio, pero no le pone HTTPS si no pagas Front Door. Lo resolví dejando que Cloudflare se encargue del certificado y escribiendo el Worker, que pide las páginas a Azure con su nombre original porque el plan gratuito de Cloudflare no deja cambiar la cabecera Host.',
+      },
+      {
+        title: 'La caché de los ficheros',
+        text: 'Quería que los ficheros con hash se guardaran un año y que el HTML se revisara siempre, pero `azcopy sync` no permite indicar la caché. Ahora el despliegue copia primero con `azcopy copy`, que sí lo permite, y después usa `sync` solo para borrar lo que ya no existe.',
+      },
+      {
+        title: 'El nombre del repositorio no bastaba',
+        text: 'Para que Entra ID acepte el token de GitHub, la credencial tiene que coincidir exactamente con el identificador que este envía, y ahí no va solo el nombre del repositorio, sino también un número fijo del usuario y otro del repositorio. Tiene su ventaja, porque nadie puede hacerse pasar por él creando otro con el mismo nombre.',
+      },
     ],
     opsTitle: 'Operación',
     opsText:
-      'Una vez al día, un workflow programado lanza `ops/site_health.py`. Comprueba que las páginas y los enlaces de los proyectos responden, cuántos días le quedan al certificado, que en la cuenta están los ficheros que tienen que estar y qué errores 4xx y 5xx han aparecido en los logs, esto último con una consulta KQL a Log Analytics. El informe se publica en [/status](/status/), y si algo falla el job acaba en rojo y GitHub me avisa por email.',
+      'Una vez al día, un workflow programado lanza `ops/site_health.py`. Comprueba que las páginas y los enlaces de los proyectos responden, cuántos días le quedan al certificado, que en la cuenta están los ficheros que tienen que estar y qué errores 4xx y 5xx han aparecido en los logs, esto último con una consulta KQL a Log Analytics. El informe se publica en [/status](/status/), y si algo falla el job acaba en rojo y GitHub me avisa por email. Casi todos los errores 4xx que aparecen en él son de robots que prueban rutas de WordPress y ficheros PHP que aquí no existen, así que la revisión solo falla con los 5xx.',
     fromAwsTitle: 'De AWS a Azure',
     fromAwsText:
       'Al principio lo diseñé para AWS. Esa versión está en `infra/aws/` y pasa `terraform validate`, pero nunca llegó a desplegarse, porque la verificación de la cuenta de AWS se alargó y acabé montándolo en Azure. La arquitectura es la misma y lo que cambian son las piezas:',
@@ -679,7 +701,7 @@ export const es = {
     notHave: [
       'Kubernetes, que para una web estática no tendría sentido.',
       'Alta disponibilidad de verdad, porque todo está en una sola suscripción y una sola región.',
-      'Un entorno de staging; cada pull request se revisa con el build y el plan de Terraform.',
+      'Un entorno de staging, así que cada pull request se revisa con el build y el plan de Terraform.',
     ],
     wouldDoTitle: 'Lo que haría en producción',
     wouldDo: [
