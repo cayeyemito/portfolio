@@ -64,8 +64,8 @@ describe('prerender', () => {
       const b = messages[locale].build
       const portfolio = projectsFor(locale).find((p) => p.slug === 'portfolio')!
       expect(html).toContain(`>${portfolio.title}</h1>`)
-      for (const title of [b.architecture, b.pipeline, b.iacTitle, b.opsTitle])
-        expect(html).toContain(title)
+      const titles = [b.architecture, b.pipeline, b.iacTitle, b.domainTitle, b.opsTitle]
+      for (const title of [...titles, b.problemsTitle]) expect(html).toContain(title)
       expect(html).toContain('role="img"')
       expect(html).toContain(portfolio.links.repo)
     },

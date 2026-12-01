@@ -335,6 +335,11 @@
   margin: 0;
 }
 
+.case-rows h3.key {
+  font-size: 17px;
+  font-weight: 600;
+}
+
 .case-rows .key strong {
   display: block;
   font-weight: 600;

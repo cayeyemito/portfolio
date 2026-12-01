@@ -30,8 +30,10 @@ const sections = [
   { id: 'architecture', title: b.architecture },
   { id: 'pipeline', title: b.pipeline },
   { id: 'iac', title: b.iacTitle },
+  { id: 'domain', title: b.domainTitle },
   { id: 'operations', title: b.opsTitle },
   { id: 'from-aws', title: b.fromAwsTitle },
+  { id: 'problems', title: b.problemsTitle },
   { id: 'not-covered', title: b.notCoveredTitle },
 ]
 </script>
@@ -100,14 +102,24 @@ const sections = [
           </ul>
         </section>
 
-        <section :id="sections[3]!.id" class="case-section" aria-labelledby="operations-title">
-          <h2 id="operations-title"><span class="m">4</span>{{ b.opsTitle }}</h2>
+        <section :id="sections[3]!.id" class="case-section" aria-labelledby="domain-title">
+          <h2 id="domain-title"><span class="m">4</span>{{ b.domainTitle }}</h2>
+          <p><RichText :text="b.domainText" /></p>
+          <ul class="case-items">
+            <li v-for="item in b.domainItems" :key="item">
+              <span class="m plus" aria-hidden="true">+</span><span><RichText :text="item" /></span>
+            </li>
+          </ul>
+        </section>
+
+        <section :id="sections[4]!.id" class="case-section" aria-labelledby="operations-title">
+          <h2 id="operations-title"><span class="m">5</span>{{ b.opsTitle }}</h2>
           <p><RichText :text="b.opsText" /></p>
           <StatusSummary />
         </section>
 
-        <section :id="sections[4]!.id" class="case-section" aria-labelledby="from-aws-title">
-          <h2 id="from-aws-title"><span class="m">5</span>{{ b.fromAwsTitle }}</h2>
+        <section :id="sections[5]!.id" class="case-section" aria-labelledby="from-aws-title">
+          <h2 id="from-aws-title"><span class="m">6</span>{{ b.fromAwsTitle }}</h2>
           <p><RichText :text="b.fromAwsText" /></p>
           <table class="case-map">
             <thead>
@@ -124,8 +136,18 @@ const sections = [
           </table>
         </section>
 
-        <section :id="sections[5]!.id" class="case-section" aria-labelledby="not-covered-title">
-          <h2 id="not-covered-title"><span class="m">6</span>{{ b.notCoveredTitle }}</h2>
+        <section :id="sections[6]!.id" class="case-section" aria-labelledby="problems-title">
+          <h2 id="problems-title"><span class="m">7</span>{{ b.problemsTitle }}</h2>
+          <ul class="case-rows">
+            <li v-for="problem in b.problems" :key="problem.title">
+              <h3 class="key">{{ problem.title }}</h3>
+              <p class="value"><RichText :text="problem.text" /></p>
+            </li>
+          </ul>
+        </section>
+
+        <section :id="sections[7]!.id" class="case-section" aria-labelledby="not-covered-title">
+          <h2 id="not-covered-title"><span class="m">8</span>{{ b.notCoveredTitle }}</h2>
           <div class="case-lists">
             <div>
               <h3>{{ b.notHaveTitle }}</h3>

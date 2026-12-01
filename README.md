@@ -170,7 +170,7 @@ pestaña Actions para generar el primer `/status`.
 Cloudflare solo guarda en caché ficheros estáticos (no el HTML) y respeta el `Cache-Control` de Azure,
 así que no hay que invalidar nada en cada despliegue.
 
-**`health.yml`, cada día a las 06:00 UTC:** lanza `site_health.py` con todas las comprobaciones,
+**`health.yml`, una vez al día** (programado a las 06:00 UTC, aunque GitHub suele retrasarlo)**:** lanza `site_health.py` con todas las comprobaciones,
 guarda el informe como artefacto y lo publica en `/status`. Si algo falla, el job termina en rojo y
 GitHub avisa por email.
 
