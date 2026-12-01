@@ -506,8 +506,8 @@ export const en: Messages = {
       {
         value: '126',
         label: 'pull requests merged into main',
-        note: 'github · pulls',
-        href: 'https://github.com/FrimeeApp/Frimee/pulls?q=is%3Apr+is%3Amerged',
+        note: 'main history',
+        href: 'https://github.com/FrimeeApp/Frimee/commits/main',
       },
       {
         value: '49',

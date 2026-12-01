@@ -514,8 +514,8 @@ export const es = {
       {
         value: '126',
         label: 'pull requests fusionadas a main',
-        note: 'github · pulls',
-        href: 'https://github.com/FrimeeApp/Frimee/pulls?q=is%3Apr+is%3Amerged',
+        note: 'historial de main',
+        href: 'https://github.com/FrimeeApp/Frimee/commits/main',
       },
       {
         value: '49',
