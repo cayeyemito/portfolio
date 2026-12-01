@@ -595,6 +595,36 @@ export const es = {
       'Publicar la app de Android de forma estable.',
       'Un tablero de tareas opcional para cada plan. Los grupos que quieran organizarse podrán activar unas tarjetas que se arrastran entre columnas, con todo lo que hay que resolver antes del viaje y cada tarea asignada a uno o varios miembros. Al activarlo, la propia app podría proponer las tareas de partida, como reservar el alojamiento o cerrar el transporte.',
     ],
+    costTitle: 'Cuánto costaría abrirla a cualquiera',
+    cost: [
+      'A día de hoy usar Frimee es gratis. El problema es que algunas cosas me cuestan dinero cada vez que alguien las usa, como preguntarle algo al asistente, leer un billete, calcular una ruta o hacer una llamada, así que les he puesto un límite al día para no llevarme un susto con la factura. Con el estado de los vuelos pasará lo mismo.',
+      'Si la abriera al público, harían falta suscripciones. Organizar el viaje, chatear, llevar los gastos y guardar los billetes a mano seguiría siendo gratis, y se pagaría por usar más lo que a mí me cuesta dinero. Habría un plan para una persona, que le sirve en cualquier sitio, y otro para un viaje, que paga uno y aprovecha todo el grupo.',
+    ],
+    plans: [
+      {
+        name: 'Gratis',
+        price: '0 €',
+        text: 'Lo básico entero y un poco de lo que cuesta dinero, para probarlo.',
+      },
+      {
+        name: 'Individual',
+        price: '≈ 5 € al mes',
+        text: 'Más asistente, más billetes leídos solos y avisos de los vuelos.',
+      },
+      {
+        name: 'Individual avanzado',
+        price: '≈ 10 € al mes',
+        text: 'Lo mismo con topes mucho más altos.',
+      },
+      {
+        name: 'Grupo',
+        price: '≈ 13 € al mes',
+        text: 'Un viaje de hasta unas 8 personas, con un cupo que comparten.',
+      },
+      { name: 'Grupo grande', price: '≈ 20 € al mes', text: 'Un viaje de hasta unas 20 personas.' },
+    ],
+    costNote:
+      'Tómate estos precios como una orientación, porque no estoy vendiendo nada. Para llegar a ellos he calculado que mantener la app abierta me costaría entre 100 y 150 € fijos al mes, le he sumado lo que cobra cada servicio externo por usarlo y he contado con el 21 % de IVA y con el 15 %, más o menos, que se quedan las tiendas de aplicaciones. También he supuesto que pagaría una de cada 25 personas. Como todavía no he medido cuánto se gasta de verdad, las cifras pueden cambiar bastante.',
     other: 'Siguiente',
   },
   build: {

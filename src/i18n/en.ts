@@ -587,6 +587,36 @@ export const en: Messages = {
       'Publishing the Android app as a stable release.',
       'An optional task board for each plan. Groups that want to get organised will be able to switch on cards that drag between columns, with everything to sort out before the trip and each task assigned to one or more members. When it is switched on, the app itself could suggest the starting tasks, such as booking the stay or settling the transport.',
     ],
+    costTitle: 'What opening it to anyone would cost',
+    cost: [
+      'Right now Frimee is free to use. The catch is that some things cost me money every time someone uses them, like asking the assistant something, reading a ticket, working out a route or making a call, so I have put a daily limit on them to avoid a nasty surprise on the bill. Flight status will be the same.',
+      'If I opened it to the public it would need subscriptions. Planning the trip, chatting, tracking expenses and saving tickets by hand would stay free, and the payment would be for using more of what costs me money. There would be a plan for one person, which works everywhere, and one for a trip, paid by one member and used by the whole group.',
+    ],
+    plans: [
+      {
+        name: 'Free',
+        price: '€0',
+        text: 'All the basics and a little of what costs money, to try it.',
+      },
+      {
+        name: 'Individual',
+        price: '≈ €5 a month',
+        text: 'More assistant, more tickets read automatically and flight alerts.',
+      },
+      {
+        name: 'Individual plus',
+        price: '≈ €10 a month',
+        text: 'The same with much higher limits.',
+      },
+      {
+        name: 'Group',
+        price: '≈ €13 a month',
+        text: 'One trip of up to about 8 people, with a shared quota.',
+      },
+      { name: 'Large group', price: '≈ €20 a month', text: 'One trip of up to about 20 people.' },
+    ],
+    costNote:
+      'Take these prices as a rough guide, because I am not selling anything. To get to them I worked out that keeping the app open would cost me a fixed €100 to €150 a month, added what each external service charges for its use, and allowed for 21% VAT and the 15% or so that the app stores keep. I also assumed that one person in 25 would pay. I have not measured real usage yet, so the figures could change quite a lot.',
     other: 'Next',
   },
   build: {
