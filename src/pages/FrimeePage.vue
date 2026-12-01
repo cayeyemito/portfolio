@@ -359,6 +359,20 @@ const highlighted = 8
           </ul>
         </div>
       </div>
+
+      <h3 class="m muted flow-title">{{ f.costTitle }}</h3>
+      <div class="cost-text">
+        <p v-for="text in f.cost" :key="text">{{ text }}</p>
+      </div>
+      <ul class="limits plans">
+        <li v-for="plan in f.plans" :key="plan.name">
+          <span class="m muted num">{{ plan.price }}</span
+          ><span
+            ><strong>{{ plan.name }}.</strong> {{ plan.text }}</span
+          >
+        </li>
+      </ul>
+      <p class="flow-note">{{ f.costNote }}</p>
     </section>
 
     <nav class="case-other" :aria-label="f.other">
@@ -1156,6 +1170,23 @@ pre code {
 .limits li > .m {
   flex: 0 0 28px;
   padding-top: 3px;
+}
+
+.cost-text {
+  max-width: 760px;
+  margin: 20px 0 28px;
+}
+
+.cost-text p + p {
+  margin-top: 14px;
+}
+
+.plans {
+  max-width: 880px;
+}
+
+.plans li > .m {
+  flex-basis: 128px;
 }
 
 @media (max-width: 767px) {

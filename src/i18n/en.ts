@@ -587,6 +587,36 @@ export const en: Messages = {
       'Publishing the Android app as a stable release.',
       'An optional task board for each plan. Groups that want to get organised will be able to switch on cards that drag between columns, with everything to sort out before the trip and each task assigned to one or more members. When it is switched on, the app itself could suggest the starting tasks, such as booking the stay or settling the transport.',
     ],
+    costTitle: 'What opening it to anyone would cost',
+    cost: [
+      'Today Frimee charges nothing. Whatever costs money on every use, such as the assistant, ticket reading, routes or calls, has a small daily quota so that no surprise bill arrives. Live flight status will have the same problem.',
+      'If I opened it to the public it would need subscriptions. Planning the trip, chatting, tracking expenses and saving tickets by hand would stay free, and the payment would be for using more of what costs me money. There would be a plan for one person, which works everywhere, and one for a trip, paid by one member and used by the whole group.',
+    ],
+    plans: [
+      {
+        name: 'Free',
+        price: '€0',
+        text: 'All the basics and a little of what costs money, to try it.',
+      },
+      {
+        name: 'Individual',
+        price: '≈ €5 a month',
+        text: 'More assistant, more tickets read automatically and flight alerts.',
+      },
+      {
+        name: 'Individual plus',
+        price: '≈ €10 a month',
+        text: 'The same with much higher limits.',
+      },
+      {
+        name: 'Group',
+        price: '≈ €13 a month',
+        text: 'One trip of up to about 8 people, with a shared quota.',
+      },
+      { name: 'Large group', price: '≈ €20 a month', text: 'One trip of up to about 20 people.' },
+    ],
+    costNote:
+      'These are rough figures to give an idea, not an offer. They come from estimating €100 to €150 of fixed costs a month, what the external services charge per use, 21% VAT, about 15% in app store fees and assuming that one person in 25 would pay. I have not measured real usage, so they could change quite a lot.',
     other: 'Next',
   },
   build: {

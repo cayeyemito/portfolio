@@ -595,6 +595,36 @@ export const es = {
       'Publicar la app de Android de forma estable.',
       'Un tablero de tareas opcional para cada plan. Los grupos que quieran organizarse podrán activar unas tarjetas que se arrastran entre columnas, con todo lo que hay que resolver antes del viaje y cada tarea asignada a uno o varios miembros. Al activarlo, la propia app podría proponer las tareas de partida, como reservar el alojamiento o cerrar el transporte.',
     ],
+    costTitle: 'Cuánto costaría abrirla a cualquiera',
+    cost: [
+      'Hoy Frimee no cobra nada. Lo que cuesta dinero cada vez que se usa, como el asistente, la lectura de billetes, las rutas o las llamadas, tiene un cupo diario pequeño para que no llegue una factura por sorpresa. Los vuelos con estado real tendrán el mismo problema.',
+      'Si la abriera al público, harían falta suscripciones. Organizar el viaje, chatear, llevar los gastos y guardar los billetes a mano seguiría siendo gratis, y se pagaría por usar más lo que a mí me cuesta dinero. Habría un plan para una persona, que le sirve en cualquier sitio, y otro para un viaje, que paga uno y aprovecha todo el grupo.',
+    ],
+    plans: [
+      {
+        name: 'Gratis',
+        price: '0 €',
+        text: 'Lo básico entero y un poco de lo que cuesta dinero, para probarlo.',
+      },
+      {
+        name: 'Individual',
+        price: '≈ 5 € al mes',
+        text: 'Más asistente, más billetes leídos solos y avisos de los vuelos.',
+      },
+      {
+        name: 'Individual avanzado',
+        price: '≈ 10 € al mes',
+        text: 'Lo mismo con topes mucho más altos.',
+      },
+      {
+        name: 'Grupo',
+        price: '≈ 13 € al mes',
+        text: 'Un viaje de hasta unas 8 personas, con un cupo que comparten.',
+      },
+      { name: 'Grupo grande', price: '≈ 20 € al mes', text: 'Un viaje de hasta unas 20 personas.' },
+    ],
+    costNote:
+      'Son cifras aproximadas para hacerse una idea, no una oferta. Salen de estimar entre 100 y 150 € de gastos fijos al mes, lo que cobran por uso los servicios externos, el 21 % de IVA, alrededor de un 15 % de comisión de las tiendas de aplicaciones y suponer que pagaría una de cada 25 personas. No he medido consumos reales, así que podrían cambiar bastante.',
     other: 'Siguiente',
   },
   build: {
