@@ -39,7 +39,8 @@ describe('prerender', () => {
       for (const title of [f.piecesTitle, f.howTitle, f.workTitle, f.statusTitle])
         expect(html).toContain(title)
       expect(html).toContain(`href="${f.guestHref}"`)
-      expect(html).toContain(`src="${messages[locale].projects.frimeeVideo.src}"`)
+      expect(html).toContain(f.video.soon)
+      expect(html).not.toContain('<video')
       for (const piece of f.pieces) {
         expect(html).toContain(`href="#${piece.id}"`)
         expect(html).toContain(`id="${piece.id}"`)
