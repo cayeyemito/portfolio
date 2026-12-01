@@ -10,12 +10,12 @@
       "en": "Live"
     },
     "summary": {
-      "es": "Un viaje en grupo en un solo plan: el itinerario día a día, los gastos y las deudas, las fotos colocadas sobre el recorrido, el chat con su asistente, las llamadas y los billetes de cada persona. Web y Android salen del mismo código.",
-      "en": "A group trip in a single plan: the day-by-day itinerary, expenses and debts, photos placed along the route, the chat with its assistant, calls and everyone's tickets. Web and Android come from the same code."
+      "es": "Sirve para llevar un viaje en grupo desde un solo sitio, con el itinerario día a día, los gastos y las deudas, las fotos colocadas sobre el recorrido, un chat con asistente, llamadas y los billetes de cada persona. La web y la app de Android salen del mismo código.",
+      "en": "It keeps a group trip in one place, with the day-by-day itinerary, expenses and debts, photos placed along the route, a chat with an assistant, calls and everyone's tickets. The web and the Android app come from the same code."
     },
     "part": {
-      "es": "Todo el backend y la mayor parte del frontend (Victoria hizo el diseño y ayudó con parte de la interfaz): el esquema y las funciones en Supabase, la app con Capacitor y sus plugins, la autenticación compartida entre web y móvil, las llamadas con LiveKit, la Cartera y el pasaporte.",
-      "en": "All of the backend and most of the frontend (Victoria did the design and helped with part of the interface): the schema and functions in Supabase, the Capacitor app and its plugins, the authentication shared by web and mobile, calls with LiveKit, the Wallet and the passport."
+      "es": "He hecho todo el backend y la mayor parte del frontend, mientras que Victoria hizo el diseño y ayudó con parte de la interfaz. Eso incluye el esquema y las funciones en Supabase, la app con Capacitor y sus plugins, la autenticación compartida entre web y móvil, las llamadas con LiveKit, la Cartera y el pasaporte.",
+      "en": "I built all of the backend and most of the frontend, while Victoria did the design and helped with part of the interface. That includes the schema and functions in Supabase, the Capacitor app and its plugins, the authentication shared by web and mobile, calls with LiveKit, the Wallet and the passport."
     },
     "facts": [
       {
@@ -71,8 +71,8 @@
       "en": "In development"
     },
     "summary": {
-      "es": "Un dominio que conocí en EY, ahora como proyecto propio: una API REST de reservas en Java 21 y Spring Boot. Consulta la disponibilidad, crea y cancela reservas, y es PostgreSQL quien impide que dos reservas de la misma habitación se solapen. Los tests corren contra un PostgreSQL real con Testcontainers. Más adelante la adaptaré para que Frimee pueda hacer reservas desde la propia app: no es un modelo copiado de ningún proyecto del trabajo, sino lo que aprendí construyéndola por mi cuenta.",
-      "en": "A domain I got to know at EY, now as a project of my own: a REST booking API in Java 21 and Spring Boot. It checks availability, creates and cancels bookings, and PostgreSQL itself stops two bookings of the same room from overlapping. The tests run against a real PostgreSQL with Testcontainers. Later I will adapt it so Frimee can make bookings from the app itself: it is not a model copied from any work project, but what I learned building it on my own."
+      "es": "En EY conocí el mundo de las reservas, y ahora lo estoy trabajando en un proyecto propio, una API REST en Java 21 y Spring Boot. Consulta la disponibilidad, crea y cancela reservas, y es PostgreSQL quien impide que dos reservas de la misma habitación se solapen. Los tests corren contra un PostgreSQL real con Testcontainers. No copia el modelo de ningún proyecto del trabajo, la he construido por mi cuenta con lo que aprendí, y más adelante la adaptaré para que Frimee pueda hacer reservas desde la propia app.",
+      "en": "I got to know the world of bookings at EY, and now I am working on it in a project of my own, a REST API in Java 21 and Spring Boot. It checks availability, creates and cancels bookings, and PostgreSQL itself stops two bookings of the same room from overlapping. The tests run against a real PostgreSQL with Testcontainers. It does not copy the model of any work project, I have built it on my own with what I learned, and later I will adapt it so Frimee can make bookings from the app itself."
     },
     "stack": ["Java 21", "Spring Boot", "PostgreSQL", "Flyway", "Testcontainers"],
     "links": {

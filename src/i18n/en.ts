@@ -21,7 +21,7 @@ export const en: Messages = {
   profile: {
     focus: 'Backend and DevOps',
     intro:
-      'I am a junior full stack developer based in Barcelona. I have been on both sides of a deployment, first looking after *the machines that build and ship the code*, and then writing *the code that reaches production*.',
+      'I am a junior full stack developer based in Barcelona. I started out looking after *the machines that build and ship the code*, and over time I moved on to writing *the code that reaches production*, so I know deployment from both sides.',
     tags: ['Java', 'Spring Boot', 'TypeScript', 'Next.js', 'Azure', 'Terraform', 'Docker'],
     available: 'Open to work',
     languages: [
@@ -199,7 +199,7 @@ export const en: Messages = {
     landing: 'landing.frimee.es',
     lead: 'A group trip ends up scattered across a chat, a spreadsheet of expenses, a map, a folder of photos and screenshots of tickets. Frimee puts it all in a single plan.',
     guest:
-      'No sign-up, no email. You land in a trip to Lisbon in progress, an upcoming birthday and a finished trip to Rome with its album, all with fictional friends, chats, expenses, polls and sample tickets. The guest account is deleted after seven days and can be turned into a real one without losing anything.',
+      'You can get in without signing up or giving your email. You will find a trip to Lisbon in progress, a birthday coming up and a finished trip to Rome with its album, all with fictional friends and with sample chats, expenses, polls and tickets. The guest account is deleted after seven days and can be turned into a real one without losing anything.',
     facts: [
       { label: 'Web', value: 'Live' },
       { label: 'Android', value: 'Test APK' },
@@ -263,7 +263,7 @@ export const en: Messages = {
         name: 'Expenses and payments',
         gate: 'Receipt reading',
         see: [
-          'Who paid and how it is split: equally, by percentages, by amounts or by the lines of the receipt. Debts are simplified so there are as few payments as possible, payments can be partial and the person who gets paid confirms them.',
+          'Each expense records who paid and how it is split, which can be equally, by percentages, by amounts or following the lines of the receipt. Debts are simplified so there are as few payments as possible, payments can be partial and the person who gets paid confirms them.',
           'Each plan can have a budget and each person a limit of their own. “My expenses” gathers what you owe and are owed across all your trips, with reminders so nobody has to chase anyone.',
         ],
         hood: [
@@ -318,8 +318,8 @@ export const en: Messages = {
         name: 'Trip chat',
         gate: 'Realtime',
         see: [
-          'More travel journal than a list of bubbles: days appear as chapters of the trip and important decisions stay as milestones you can scrub through with a side ruler.',
-          'You can send just about anything: text, photos, video, documents, voice notes and locations. Polls have tie-breaks: they reopen for whoever did not vote, or the winner is drawn. Each chat keeps a panel with the photos, links, places and decisions.',
+          'The chat is closer to a travel journal than to a list of bubbles, because days appear as chapters and important decisions are marked as milestones you can scrub through with a side ruler.',
+          'Besides text, you can send photos, videos, documents, voice notes and locations. When a poll ends in a tie, it reopens for whoever had not voted or the winner is drawn at random. And each chat keeps a panel with the photos, links, places and decisions.',
         ],
         hood: [
           'Messages arrive in real time with Supabase Realtime',
@@ -347,7 +347,7 @@ export const en: Messages = {
         gate: 'Claude Haiku',
         see: [
           'An assistant you mention in any plan chat. It answers questions about the trip, recommends places and proposes changes, such as adding an activity, logging an expense or opening a poll.',
-          'Nothing applies itself: the group accepts or dismisses each proposal.',
+          'The assistant never changes anything on its own, it is the group that accepts or dismisses each proposal.',
         ],
         hood: [
           'It runs on Claude Haiku, called from a Supabase function',
@@ -374,11 +374,11 @@ export const en: Messages = {
         gate: 'LiveKit',
         see: [
           'One-to-one and group voice and video calls, with screen sharing on desktop.',
-          'On Android they ring like a real call: a full-screen alert even when the app is closed, its own ringtone and a notification while it lasts.',
+          'On Android they ring like a real call, with a full-screen alert even when the app is closed, their own ringtone and a notification while the call lasts.',
         ],
         hood: [
-          'LiveKit, with the token issued by `/api/livekit/token` only if you are in the chat',
-          'Custom Capacitor plugins for the native parts',
+          'They run on LiveKit, and `/api/livekit/token` only hands the token to people who are in the chat',
+          'I wrote my own Capacitor plugins for the native parts',
         ],
         shots: {
           web: null,
@@ -445,7 +445,7 @@ export const en: Messages = {
     ],
     extraLabel: 'Also',
     extra:
-      'Invitations with a short code and a QR, with a limit on attempts per hour; blocking people; deleting the account anonymises the data instead of leaving holes in other people’s plans.',
+      'There are also invitations with a short code or a QR, with a limit on attempts per hour, and you can block other people. If someone deletes their account, their data is anonymised so it leaves no holes in other people’s plans.',
     howTitle: 'How it works',
     howNote: 'Next.js 16 · Supabase · Capacitor 8',
     architecture: {
@@ -457,11 +457,11 @@ export const en: Messages = {
       appNote: 'Capacitor · same code',
       onDevice: 'On the device: ticket codes read with zxing-wasm',
       direct: 'A · Direct',
-      directNote: 'public keys; security lives in the database',
+      directNote: 'with public keys, because security lives in the database',
       server: 'B · Through /api',
       serverNote: 'only what needs a secret',
       background: 'C · In the background',
-      backgroundNote: 'Supabase functions and scheduled jobs: nobody needs to be watching',
+      backgroundNote: 'Supabase functions and scheduled jobs that run on their own',
       directBoxes: [
         { name: 'Supabase', note: 'data · auth · realtime', strong: true },
         { name: 'Firebase', note: 'files · push', strong: false },
@@ -484,20 +484,20 @@ export const en: Messages = {
         { name: 'Tickets', note: 'moved to used', strong: false },
       ],
       sentry: 'errors on the client, the server and the edge',
-      hosting: 'deploys on every merge to main; frimee.es domain at IONOS',
+      hosting: 'deploys on every merge to main, with the frimee.es domain at IONOS',
     },
     principles: [
       {
-        name: 'One codebase, three outputs',
-        text: 'Depending on `BUILD_TARGET`, the same project produces the web with its API, the static export Capacitor packages for Android and iOS, or a Docker image.',
+        name: 'The web and the app come from the same project',
+        text: 'I only maintain one project, and the `BUILD_TARGET` variable decides what gets built. It can be the web with its API, the static export that Capacitor puts inside the Android or iOS app, or a Docker image.',
       },
       {
-        name: 'Security lives in the database',
-        text: 'No route is hidden: row-level policies protect the data, and the functions that bypass them check who is calling first.',
+        name: 'How the data is protected',
+        text: 'Knowing a route should not give anyone access to anything, so the protection sits in the database itself, with policies that decide row by row what each person can see. Some functions need to bypass those policies, which is why they check who is calling before doing anything else.',
       },
       {
-        name: 'What needs nobody watching runs on the server',
-        text: 'The assistant, alerts, stamps and cleanups live in Supabase functions and database jobs, not in the client.',
+        name: 'What happens on the server',
+        text: 'The assistant, the alerts, the passport stamps and the cleanups run in Supabase functions and in jobs inside the database, so they do not depend on anyone having the app open at that moment.',
       },
     ],
     workTitle: 'How it was built',
@@ -524,7 +524,7 @@ export const en: Messages = {
     ],
     work: [
       'I work in small changes, one per branch, and I do not call anything done until I have seen it with real data, on a phone and with several accounts. Screens are designed before they are coded, and every change leaves its tests behind.',
-      'Anything that touches the database goes through the staging project first and then production, with a query that confirms each step. I give security the same weight as cost: row-level security, encrypted tickets and a daily quota on everything that is paid per use. And I prefer to finish a whole block before opening another.',
+      'Anything that touches the database goes through the staging project first and then production, with a query that confirms each step. I give security the same weight as cost, which is why there is row-level security, tickets are encrypted and everything paid per use has a daily quota. And I prefer to finish a whole block before opening another.',
       'I use AI to write and review code and to speed up the design, but the technical and design decisions are mine, and I am the one who tests, reviews and deploys.',
     ],
     flowTitle: 'The order of every change',
@@ -545,7 +545,7 @@ export const en: Messages = {
         title: 'Reviewing the database table by table',
         text: [
           'In November I went through every policy and function. I found functions anyone could call without a session and Firebase rules that allowed listing and downloading files. I closed them, and since then Firebase only accepts tokens the server signs from the Supabase session.',
-          'That is why the schema, policies and functions live in a private repository: they describe in detail what is there and how it is protected.',
+          'That is why the schema, policies and functions live in a private repository, since they describe in detail what is there and how it is protected.',
         ],
         code: false,
       },
@@ -573,11 +573,11 @@ export const en: Messages = {
     statusNote: 'Work in progress',
     todayTitle: 'Limits today',
     today: [
-      'It is not in any store: Android installs as a test APK and iOS is ready but not published.',
+      'It is not in any store yet. On Android it installs from a test APK, and the iOS version is ready but not published.',
       'Friends’ flights do not yet alert about delays, cancellations, take-offs or landings.',
       'Activities assume the whole group is going; they do not have their own participants yet.',
-      'The social layer (feed, likes, comments, followers) is written but temporarily closed: as a social network it has to meet the necessary security conditions, and it is parked while the most important parts of the app get polished.',
-      'Google Calendar sync is disabled: Google requires the app to be verified before it can use the calendar permission, and until then it cannot be opened to everyone.',
+      'The social side, with the feed, likes, comments and followers, is written but closed for now. A social network has to meet certain security conditions, so I have parked it while I polish the most important parts of the app.',
+      'Google Calendar sync is disabled, because Google requires the app to be verified before it can use the calendar permission, and until then it cannot be opened to everyone.',
     ],
     nextTitle: 'What comes next',
     next: [
@@ -586,7 +586,7 @@ export const en: Messages = {
       'Searching places with Google Places from the chat itself.',
       'Participants per activity.',
       'Publishing the Android app as a stable release.',
-      'An optional task board for each plan: groups that want to get organised can switch on a list of cards that drag between columns, with everything to sort out before the trip and each task assigned to one or more members. When it is switched on, the app itself could suggest the starting tasks, such as booking the stay or settling the transport.',
+      'An optional task board for each plan. Groups that want to get organised will be able to switch on cards that drag between columns, with everything to sort out before the trip and each task assigned to one or more members. When it is switched on, the app itself could suggest the starting tasks, such as booking the stay or settling the transport.',
     ],
     other: 'Next',
   },

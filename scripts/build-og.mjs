@@ -1,5 +1,6 @@
-// Genera las imágenes de vista previa (public/og-es.png y og-en.png) con Chrome sin interfaz.
+// Genera las imágenes de vista previa (public/og-es-v2.png y og-en-v2.png) con Chrome sin interfaz.
 // Colores y tipografías son los del tema claro (src/styles/main.css) y el nombre, el de la portada.
+// LinkedIn guarda la imagen por su URL: si cambia el diseño, sube la versión del nombre.
 // Uso: npm run og   (CHROME=<ruta> si Chrome no está en la ruta por defecto)
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
@@ -71,7 +72,7 @@ try {
   for (const image of images) {
     const html = join(work, `og-${image.lang}.html`)
     writeFileSync(html, render(image))
-    const out = join(root, 'public', `og-${image.lang}.png`)
+    const out = join(root, 'public', `og-${image.lang}-v2.png`)
     execFileSync(
       chrome,
       [
@@ -87,7 +88,7 @@ try {
       ],
       { stdio: 'ignore' },
     )
-    console.log(`public/og-${image.lang}.png`)
+    console.log(`public/og-${image.lang}-v2.png`)
   }
 } finally {
   rmSync(work, { recursive: true, force: true })
